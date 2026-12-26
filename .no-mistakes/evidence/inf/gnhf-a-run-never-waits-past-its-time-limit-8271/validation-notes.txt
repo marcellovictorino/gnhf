@@ -1,0 +1,14 @@
+Live surface: bundled gnhf CLI and its actual Claude subprocess adapter, git operations, real wall-clock timers and persisted end-state contract. Provider responses are synthetic local JSONL; no paid provider or user account was accessed. All repository/home/config data lived under .deadline-live and has been removed.
+
+Oracle: the author requires no wait after a late usage result, existing waits end at the original run deadline, and an in-flight iteration finishes before stopping. The reference contract preserves completed overage work and the 60-second reset buffer. The recorded human decision permits provider diagnostics to retain precedence in the exit summary; assertions use the persisted stopCondition and abort event for that accepted case.
+
+Commands completed:
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm exec vitest run src/core/orchestrator.test.ts -t 'ends with the runtime-limit reason|cuts a usage-window wait'
+node ~/.no-mistakes/evidence/01MASMFEF554XC4EQZXF1J1Y22/drive-deadlines.mjs
+ONLY_SCENARIO=failed-overage-cutoff node ~/.no-mistakes/evidence/01MASMFEF554XC4EQZXF1J1Y22/drive-deadlines.mjs
+
+The initial harness exited 1 because it required exactly one wait in the errored-overage path. Product evidence showed the overage wait ending at the deadline followed by an immediately capped backoff. The corrected assertion allows that path and requires the extra backoff to finish within 100ms. Its live rerun exited 0; all eight retained results pass. No product or repository test changes were needed. Initial evidence is retained with .initial names.
+
+Build output and disposable fixtures removed. All 17 recorded product/provider child PIDs are absent. Dependencies retained for the outer executor. No source changes. PR description and maintainer approval of the documented behaviour reversal remain owned by outer delivery phases.

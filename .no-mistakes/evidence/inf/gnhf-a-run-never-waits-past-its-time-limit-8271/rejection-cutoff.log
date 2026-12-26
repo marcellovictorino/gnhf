@@ -1,0 +1,86 @@
+COMMAND: node dist/cli.mjs Exercise deadline in isolated repository --agent claude --current-branch --prevent-sleep off --max-run-time 3000ms --max-iterations 10
+Synthetic provider mode=rejection, delay=500ms; reset=5 hours or absent
+EXIT: {"code":0,"signal":null} wallElapsedMs=3336
+
+CLI STDOUT:
+    ·                                                                   ⋆      
+   ·                        g n h f  ·  c l a u d e                            
+                                                                               
+                                                                               
+            ┏━╸┏━┓┏━┓╺┳┓   ┏┓╻╻┏━╸╻ ╻╺┳╸   ╻ ╻┏━┓╻ ╻┏━╸   ┏━╸╻ ╻┏┓╻        ⋆  ·
+            ┃╺┓┃ ┃┃ ┃ ┃┃   ┃┗┫┃┃╺┓┣━┫ ┃    ┣━┫┣━┫┃┏┛┣╸    ┣╸ ┃ ┃┃┗┫            
+            ┗━┛┗━┛┗━┛╺┻┛   ╹ ╹╹┗━┛╹ ╹ ╹    ╹ ╹╹ ╹┗┛ ┗━╸   ╹  ┗━┛╹ ╹            
+    ·                                                                          
+                   Exercise deadline in isolated repository                    
+                                                                               
+                                                                               
+       ⋆                                                                       
+       °                                                                       
+             00:00:00 · 0/10 · 0 total · 0 in · 0 out · 0 commits              
+                                                                        ·      
+                                                                         ✧     
+                                  working...                                °  
+                                                                        ⋆·     
+                                                                               
+                                                                               
+                                                                         ·  ⋆  
+  ·                                   🌒                                       
+                     [ctrl+c to stop, gnhf again to resume]                     
+                                                                                🌓🌔🌕waiting (backoff)...claude usage limit reached until 2026-12-26T21:58:21.872Z🌖1🌗🌘·🌑🌒· 🌓2··🌔··🌕·⋆· 🌖 ··🌗⋆🌘
+╭───────────────────────────────────────────────────────────────────────────────────────╮
+│ × gnhf stopped                                                                        │
+│   claude ran for 3s before: claude usage limit reached until 2026-12-26T21:58:21.872Z │
+╰───────────────────────────────────────────────────────────────────────────────────────╯
+
+  iterations      0 total       0 good       0 failed
+  tokens          0 total       0 in         0 out
+  branch diff     0 commits     +0           -0
+  files           0 added       0 updated    0 deleted
+
+  notes           {run-worktree}/.deadline-live/rejection-cutoff/repo/.gnhf/runs/exercise-deadline-in-d11613/notes.md
+  debug log       {run-worktree}/.deadline-live/rejection-cutoff/repo/.gnhf/runs/exercise-deadline-in-d11613/gnhf.log
+
+  next steps      git log --oneline e56b5c8617ec..HEAD
+                  git diff --stat e56b5c8617ec..HEAD
+                  gh pr create
+
+  too much        git push no-mistakes:
+  to review?      https://github.com/kunchenguid/no-mistakes
+
+CLI STDERR:
+
+  gnhf: Run log: {run-worktree}/.deadline-live/rejection-cutoff/repo/.gnhf/runs/exercise-deadline-in-d11613/gnhf.log
+
+
+
+PRODUCT DEBUG LOG:
+{"timestamp":"2026-12-26T16:58:21.142Z","pid":69058,"event":"run:start","args":["Exercise deadline in isolated repository","--agent","claude","--current-branch","--prevent-sleep","off","--max-run-time","3000ms","--max-iterations","10"],"runId":"exercise-deadline-in-d11613","runDir":"{run-worktree}/.deadline-live/rejection-cutoff/repo/.gnhf/runs/exercise-deadline-in-d11613","agent":"claude","promptLength":40,"promptFromStdin":false,"startIteration":0,"maxIterations":10,"maxRunTimeMs":3000,"preventSleep":false,"worktree":false,"worktreePath":null,"currentBranch":true,"push":false,"platform":"darwin","nodeVersion":"v26.15.1","gnhfVersion":"0.1.55"}
+{"timestamp":"2026-12-26T16:58:21.171Z","pid":69058,"event":"orchestrator:start","agent":"claude","runId":"exercise-deadline-in-d11613","startIteration":0,"maxIterations":10,"maxRunTimeMs":3000,"maxRateLimitWaitMs":86400000,"push":false,"maxConsecutiveFailures":3,"baseCommit":"e56b5c8617ecabca1681d85a8f2249e94042806c","initialCommitCount":0}
+{"timestamp":"2026-12-26T16:58:21.236Z","pid":69058,"event":"iteration:start","iteration":1,"promptLength":2145,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"e56b5c8617ecabca1681d85a8f2249e94042806c","branch":"main","commitCount":0}}
+{"timestamp":"2026-12-26T16:58:21.236Z","pid":69058,"event":"agent:run:start","iteration":1,"agent":"claude","logPath":"{run-worktree}/.deadline-live/rejection-cutoff/repo/.gnhf/runs/exercise-deadline-in-d11613/iteration-1.jsonl"}
+{"timestamp":"2026-12-26T16:58:21.879Z","pid":69058,"event":"agent:run:error","iteration":1,"elapsedMs":642,"error":{"name":"RateLimitAgentError","message":"claude usage limit reached until 2026-12-26T21:58:21.872Z","stack":"RateLimitAgentError: claude usage limit reached until 2026-12-26T21:58:21.872Z\n    at buildRateLimitError (file://{run-worktree}/dist/cli.mjs:26162:9)\n    at ChildProcess.<anonymous> (file://{run-worktree}/dist/cli.mjs:26323:14)\n    at ChildProcess.emit (node:events:526:24)\n    at maybeClose (node:internal/child_process:1157:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:335:5)","cause":{"value":"claude exited with code 1: {\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1798322301.872}}"}}}
+{"timestamp":"2026-12-26T16:58:21.921Z","pid":69058,"event":"rate-limit:wait:start","iteration":1,"message":"claude usage limit reached until 2026-12-26T21:58:21.872Z","resumeAt":"2026-12-26T21:58:21.872Z","waitMs":18059951,"consecutiveRateLimitWaits":1}
+{"timestamp":"2026-12-26T16:58:24.172Z","pid":69058,"event":"rate-limit:wait:end","iteration":1,"stopRequested":false}
+{"timestamp":"2026-12-26T16:58:24.173Z","pid":69058,"event":"orchestrator:abort","reason":"max run time reached (3000ms)","iteration":0,"consecutiveFailures":0}
+{"timestamp":"2026-12-26T16:58:24.173Z","pid":69058,"event":"orchestrator:end","status":"aborted","iterations":0,"successCount":0,"failCount":0,"totalInputTokens":0,"totalOutputTokens":0,"commitCount":0}
+{"timestamp":"2026-12-26T16:58:24.254Z","pid":69058,"event":"run:complete","signal":null,"status":"aborted","iterations":0,"successCount":0,"failCount":0,"totalInputTokens":0,"totalOutputTokens":0,"totalCacheReadTokens":0,"totalCacheCreationTokens":0,"totalTokens":0,"commitCount":0,"worktreePath":null}
+
+PERSISTED END STATE:
+{
+  "status": "aborted",
+  "stopCondition": "max run time reached (3000ms)",
+  "agentError": "claude usage limit reached until 2026-12-26T21:58:21.872Z",
+  "iterations": 0,
+  "successCount": 0,
+  "failCount": 0,
+  "endedAt": "2026-12-26T16:58:24.250Z"
+}
+PROVIDER INVOCATIONS:
+[
+  {
+    "time": "2026-12-26T16:58:21.369Z",
+    "pid": 69726,
+    "call": 1
+  }
+]
+COMMITS ADDED: 0

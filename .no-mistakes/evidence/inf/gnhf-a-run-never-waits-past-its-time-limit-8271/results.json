@@ -1,0 +1,103 @@
+[
+  {
+    "name": "rejection-cutoff",
+    "result": "pass",
+    "wallElapsedMs": 3336,
+    "orchestratorElapsedMs": 3002,
+    "providerCalls": 1,
+    "waitStarts": [
+      "rate-limit:wait:start"
+    ],
+    "commitsAdded": 0,
+    "stopCondition": "max run time reached (3000ms)",
+    "errors": []
+  },
+  {
+    "name": "unknown-reset-cutoff",
+    "result": "pass",
+    "wallElapsedMs": 3371,
+    "orchestratorElapsedMs": 3002,
+    "providerCalls": 1,
+    "waitStarts": [
+      "rate-limit:wait:start"
+    ],
+    "commitsAdded": 0,
+    "stopCondition": "max run time reached (3000ms)",
+    "errors": []
+  },
+  {
+    "name": "overage-cutoff",
+    "result": "pass",
+    "wallElapsedMs": 3296,
+    "orchestratorElapsedMs": 3002,
+    "providerCalls": 1,
+    "waitStarts": [
+      "overage:wait:start"
+    ],
+    "commitsAdded": 1,
+    "stopCondition": "max run time reached (3000ms)",
+    "errors": []
+  },
+  {
+    "name": "late-rejection",
+    "result": "pass",
+    "wallElapsedMs": 4190,
+    "orchestratorElapsedMs": 3804,
+    "providerCalls": 1,
+    "waitStarts": [],
+    "commitsAdded": 0,
+    "stopCondition": "max run time reached (2000ms)",
+    "errors": []
+  },
+  {
+    "name": "late-overage",
+    "result": "pass",
+    "wallElapsedMs": 4060,
+    "orchestratorElapsedMs": 3742,
+    "providerCalls": 1,
+    "waitStarts": [],
+    "commitsAdded": 1,
+    "stopCondition": "max run time reached (2000ms)",
+    "errors": []
+  },
+  {
+    "name": "failure-backoff-cutoff",
+    "result": "pass",
+    "wallElapsedMs": 3294,
+    "orchestratorElapsedMs": 3002,
+    "providerCalls": 1,
+    "waitStarts": [
+      "backoff:start"
+    ],
+    "commitsAdded": 0,
+    "stopCondition": "max run time reached (3000ms)",
+    "errors": []
+  },
+  {
+    "name": "short-wait-resumes",
+    "result": "pass",
+    "wallElapsedMs": 62031,
+    "orchestratorElapsedMs": 61746,
+    "providerCalls": 2,
+    "waitStarts": [
+      "rate-limit:wait:start"
+    ],
+    "commitsAdded": 1,
+    "stopCondition": "max iterations reached (1)",
+    "errors": []
+  },
+  {
+    "name": "failed-overage-cutoff",
+    "result": "pass",
+    "wallElapsedMs": 3288,
+    "orchestratorElapsedMs": 3004,
+    "providerCalls": 1,
+    "waitStarts": [
+      "overage:wait:start",
+      "backoff:start"
+    ],
+    "commitsAdded": 0,
+    "stopCondition": "max run time reached (3000ms)",
+    "errors": []
+  }
+]
